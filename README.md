@@ -22,3 +22,7 @@ Từ phiên bản này thường đi kèm với [`Commons`](https://github.com/t
 
 ### Version 3.4
 Từ phiên bản này chỉ sử dụng Liquid Glass của chính chủ [`Kyant0`](https://github.com/Kyant0/AndroidLiquidGlass)
+
+
+### Version 3.5
+Update view TopBanner
