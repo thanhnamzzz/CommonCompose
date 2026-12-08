@@ -19,6 +19,7 @@ import common.commons_compose.animation.AnimationView
 import common.commons_compose.blurView.HazeSample
 import common.commons_compose.colorPicker.ColorPicker
 import common.commons_compose.colorPicker.ImagePicker
+import common.commons_compose.topBanner.TopBannerScreen
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 
@@ -35,7 +36,7 @@ fun Context.NavigationType2(
 					subclass(Screen.Dialog::class, Screen.Dialog.serializer())
 					subclass(Screen.CropImage::class, Screen.CropImage.serializer())
 					subclass(Screen.Toast::class, Screen.Toast.serializer())
-					subclass(Screen.LiquidGlass::class, Screen.LiquidGlass.serializer())
+					subclass(Screen.TopBanner::class, Screen.TopBanner.serializer())
 					subclass(Screen.ColorPicker::class, Screen.ColorPicker.serializer())
 					subclass(Screen.ImagePicker::class, Screen.ImagePicker.serializer())
 					subclass(Screen.AnimationView::class, Screen.AnimationView.serializer())
@@ -64,7 +65,7 @@ fun Context.NavigationType2(
 								openDialog = { backStack.add(Screen.Dialog) },
 								openCropImage = { backStack.add(Screen.CropImage) },
 								openToast = { backStack.add(Screen.Toast) },
-								openLiquidGlass = { backStack.add(Screen.LiquidGlass) },
+								openTopBanner = { backStack.add(Screen.TopBanner) },
 								openColorPicker = { backStack.add(Screen.ColorPicker) },
 								openImagePicker = { backStack.add(Screen.ImagePicker) },
 								openAnimationView = { backStack.add(Screen.AnimationView) },
@@ -100,16 +101,13 @@ fun Context.NavigationType2(
 						}
 					}
 
-					is Screen.LiquidGlass -> {
+					is Screen.TopBanner -> {
 						NavEntry(key) {
-							/*LiquidView(
+							TopBannerScreen(
 								modifier = Modifier.fillMaxSize(),
 								innerPadding = innerPadding,
-								context = this@NavigationType2,
-								openLazyColumn = {
-									backStack.add(Screen.LazyColumnLiquid)
-								}
-							)*/
+								onNavigateOtherScreen = { backStack.add(Screen.AnimationView) }
+							)
 						}
 					}
 

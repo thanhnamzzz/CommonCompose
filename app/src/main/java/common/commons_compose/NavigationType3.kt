@@ -21,6 +21,7 @@ import common.commons_compose.animation.AnimationView
 import common.commons_compose.blurView.HazeSample
 import common.commons_compose.colorPicker.ColorPicker
 import common.commons_compose.colorPicker.ImagePicker
+import common.commons_compose.topBanner.TopBannerScreen
 import common.libs.compose.stackManager.rememberMultiStackNavManager
 
 @Composable
@@ -64,7 +65,7 @@ fun Context.NavigationType3(
 								openDialog = { navManager.push(Screen.Dialog) },
 								openCropImage = { navManager.push(Screen.CropImage) },
 								openToast = { navManager.push(Screen.Toast) },
-								openLiquidGlass = { navManager.push(Screen.LiquidGlass) },
+								openTopBanner = { navManager.push(Screen.TopBanner) },
 								openColorPicker = { navManager.push(Screen.ColorPicker) },
 								openImagePicker = { navManager.push(Screen.ImagePicker) },
 								openAnimationView = { navManager.push(Screen.AnimationView) },
@@ -100,16 +101,13 @@ fun Context.NavigationType3(
 						}
 					}
 
-					is Screen.LiquidGlass -> {
+					is Screen.TopBanner -> {
 						NavEntry(key) {
-							/*LiquidView(
+							TopBannerScreen(
 								modifier = Modifier.fillMaxSize(),
 								innerPadding = innerPadding,
-								context = this@NavigationType3,
-								openLazyColumn = {
-									navManager.push(Screen.LazyColumnLiquid)
-								}
-							)*/
+								onNavigateOtherScreen = { navManager.push(Screen.AnimationView) }
+							)
 						}
 					}
 

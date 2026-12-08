@@ -15,6 +15,7 @@ import androidx.navigation3.ui.NavDisplay
 import common.commons_compose.blurView.HazeSample
 import common.commons_compose.colorPicker.ColorPicker
 import common.commons_compose.colorPicker.ImagePicker
+import common.commons_compose.topBanner.TopBannerScreen
 
 @Composable
 fun Context.NavigationType1(
@@ -37,7 +38,7 @@ fun Context.NavigationType1(
 						openDialog = { backStack.add(Screen.Dialog) },
 						openCropImage = { backStack.add(Screen.CropImage) },
 						openToast = { backStack.add(Screen.Toast) },
-						openLiquidGlass = { backStack.add(Screen.LiquidGlass) },
+						openTopBanner = { backStack.add(Screen.TopBanner) },
 						openColorPicker = { backStack.add(Screen.ColorPicker) },
 						openImagePicker = { backStack.add(Screen.ImagePicker) },
 						openAnimationView = { backStack.add(Screen.AnimationView) },
@@ -51,15 +52,11 @@ fun Context.NavigationType1(
 					ToastScreen(Modifier.fillMaxSize(), this@NavigationType1)
 				}
 				entry<Screen.CropImage> { ContentCropImage(Modifier.fillMaxSize()) }
-				entry<Screen.LiquidGlass> {
-//					LiquidView(
-//						modifier = Modifier.fillMaxSize(),
-//						innerPadding = innerPadding,
-//						context = this@NavigationType1,
-//						openLazyColumn = {
-//							backStack.add(Screen.LazyColumnLiquid)
-//						}
-//					)
+				entry<Screen.TopBanner> {
+					TopBannerScreen(
+						modifier = Modifier.fillMaxSize(),
+						onNavigateOtherScreen = { backStack.add(Screen.ColorPicker) }
+					)
 				}
 				entry<Screen.ColorPicker> { ColorPicker() }
 				entry<Screen.ImagePicker> { ImagePicker() }

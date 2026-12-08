@@ -14,7 +14,7 @@ sealed interface Screen : NavKey {
 	@Serializable
 	data object Toast : Screen, NavKey
 	@Serializable
-	data object LiquidGlass : Screen, NavKey
+	data object TopBanner : Screen, NavKey
 	@Serializable
 	data object LazyColumnLiquid : Screen, NavKey
 	@Serializable

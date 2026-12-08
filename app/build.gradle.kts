@@ -14,7 +14,7 @@ android {
 
 	defaultConfig {
 		applicationId = "common.commons_compose"
-		minSdk = 23
+		minSdk = 24
 		targetSdk = 37
 		versionCode = 1
 		versionName = "1.0"
@@ -78,7 +78,4 @@ dependencies {
 	ksp(libs.hilt.android.compiler)
 	ksp("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.0")
 	implementation(libs.androidx.hilt.navigation.compose)
-
-	//Liquid Glass
-	implementation(libs.kyant.backdrop)
 }

@@ -47,6 +47,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import common.commons_compose.bottomNavigationBar.BottomNavigationBar
 import common.commons_compose.ui.theme.CommonComposeTheme
+import common.libs.compose.topBanner.GlobalTopBannerProvider
+import common.libs.compose.topBanner.LocalGlobalTopBannerController
 import common.commons_compose.viewModels.CountDownViewModel
 import common.commons_compose.viewModels.HomeViewModel
 import common.libs.compose.extensions.SetNavigationBarContentColor
@@ -67,22 +69,30 @@ class MainActivity : ComponentActivity() {
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 		enableEdgeToEdge(
-			statusBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
-			navigationBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+			statusBarStyle = SystemBarStyle.auto(
+				android.graphics.Color.TRANSPARENT,
+				android.graphics.Color.TRANSPARENT
+			),
+			navigationBarStyle = SystemBarStyle.auto(
+				android.graphics.Color.TRANSPARENT,
+				android.graphics.Color.TRANSPARENT
+			)
 		)
 		setContent {
 			CommonComposeTheme {
 				window.SetNavigationBarContentColor(Color.Transparent)
-				Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-//					NavigationType1(innerPadding)
-//					NavigationType2(
-//						innerPadding = innerPadding,
-//						openBottomNavigationBar = { openBottomNavigationBar() }
-//					)
-					NavigationType3(
-						innerPadding = innerPadding,
-						openBottomNavigationBar = { openBottomNavigationBar() }
-					)
+				GlobalTopBannerProvider(usePopup = true) {
+					Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+//						NavigationType1(innerPadding)
+//						NavigationType2(
+//							innerPadding = innerPadding,
+//							openBottomNavigationBar = { openBottomNavigationBar() }
+//						)
+						NavigationType3(
+							innerPadding = innerPadding,
+							openBottomNavigationBar = { openBottomNavigationBar() }
+						)
+					}
 				}
 			}
 		}
@@ -99,7 +109,7 @@ fun HomeScreen(
 	openDialog: () -> Unit,
 	openCropImage: () -> Unit,
 	openToast: () -> Unit,
-	openLiquidGlass: () -> Unit,
+	openTopBanner: () -> Unit,
 	openColorPicker: () -> Unit,
 	openImagePicker: () -> Unit,
 	openAnimationView: () -> Unit,
@@ -109,6 +119,7 @@ fun HomeScreen(
 	viewModel: HomeViewModel = hiltViewModel()
 ) {
 	val scrollState = rememberScrollState()
+	val globalTopBanner = LocalGlobalTopBannerController.current
 	LaunchedEffect(Unit) {
 		viewModel.testFunction()
 	}
@@ -125,7 +136,7 @@ fun HomeScreen(
 			Button(onClick = { openDialog() }) { Text("Test Dialog") }
 			Button(onClick = { openCropImage() }) { Text("Crop Image") }
 			Button(onClick = { openToast() }) { Text("Test CToast") }
-			Button(onClick = { openLiquidGlass() }) { Text("Liquid Glass") }
+			Button(onClick = { openTopBanner() }) { Text("Top Banner") }
 			Button(onClick = { openColorPicker() }) { Text("Color picker") }
 			Button(onClick = { openImagePicker() }) { Text("Image picker") }
 			Button(onClick = { openHazeSample() }) { Text("Haze Blur Sample") }
@@ -183,6 +194,15 @@ fun HomeScreen(
 					fontSize = 14.sp,
 					color = Color.White
 				)
+			}
+
+			Spacer(Modifier
+				.fillMaxWidth()
+				.weight(1f))
+			if (globalTopBanner.isVisible) {
+				Button(onClick = { globalTopBanner.dismiss() }) {
+					Text("Ẩn Global Top Banner")
+				}
 			}
 		}
 	}

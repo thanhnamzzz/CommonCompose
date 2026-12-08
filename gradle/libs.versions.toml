@@ -9,12 +9,11 @@ activityCompose = "1.13.0"
 composeBom = "2026.09.00"
 lottieCompose = "6.7.1"
 materialIconsExtended = "1.7.8"
-navigation3UiAndroid = "1.1.7"
+navigation3UiAndroid = "1.2.2"
 kotlinxSerializationJson = "1.11.0"
 runtime = "1.12.1"
 hiltAndroid = "2.60.1"
 hiltNavigationCompose = "1.4.0"
-backdrop = "2.0.1"
 
 [libraries]
 androidx-compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended", version.ref = "materialIconsExtended" }
@@ -39,7 +38,6 @@ androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hiltAndroid" }
 hilt-android-compiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hiltAndroid" }
 androidx-hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
-kyant-backdrop = { group = "io.github.kyant0", name = "backdrop", version.ref = "backdrop" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -47,4 +45,3 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 android-library = { id = "com.android.library", version.ref = "agp" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 dagger-hilt = { id = "com.google.dagger.hilt.android", version.ref = "hiltAndroid" }
-
