@@ -1,9 +1,9 @@
 package common.commons_compose
 
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.util.Log
-import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -51,6 +51,7 @@ import common.libs.compose.topBanner.GlobalTopBannerProvider
 import common.libs.compose.topBanner.LocalGlobalTopBannerController
 import common.commons_compose.viewModels.CountDownViewModel
 import common.commons_compose.viewModels.HomeViewModel
+import common.libs.compose.BaseComponentActivity
 import common.libs.compose.extensions.SetNavigationBarContentColor
 import common.libs.compose.functions.rememberComposeTimer
 import common.libs.compose.shimmer.LocalShimmerTheme
@@ -65,7 +66,8 @@ import common.libs.compose.toast.CToastStackedComponent
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class MainActivity : ComponentActivity() {
+class MainActivity : BaseComponentActivity() {
+	override val phoneOrientation: Int = ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 		enableEdgeToEdge(
@@ -196,9 +198,11 @@ fun HomeScreen(
 				)
 			}
 
-			Spacer(Modifier
-				.fillMaxWidth()
-				.weight(1f))
+			Spacer(
+				Modifier
+					.fillMaxWidth()
+					.weight(1f)
+			)
 			if (globalTopBanner.isVisible) {
 				Button(onClick = { globalTopBanner.dismiss() }) {
 					Text("Ẩn Global Top Banner")

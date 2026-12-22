@@ -76,6 +76,6 @@ dependencies {
 	//Hilt
 	implementation(libs.hilt.android)
 	ksp(libs.hilt.android.compiler)
-	ksp("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.0")
+	ksp("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
 	implementation(libs.androidx.hilt.navigation.compose)
 }
